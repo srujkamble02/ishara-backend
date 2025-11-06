@@ -17,7 +17,8 @@ mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/ishara', {}
 // Routes
 const authRoutes = require('./routes/auth');
 app.use('/api/auth', authRoutes);
-
+const progressRoutes = require('./routes/progress');
+app.use('/api/progress', progressRoutes);
 // Test route
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Backend is running!' });
